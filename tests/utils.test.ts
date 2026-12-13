@@ -5,6 +5,8 @@ import { isHex, stripHexPrefix, addHexPrefix } from '../src/utils/hex';
 import { decodeBech32, wordsToBytes } from '../src/utils/bech32';
 import { keccak256 } from '../src/utils/keccak256';
 import { sha256 } from '../src/utils/sha256';
+import { blake2b } from '../src/utils/blake2b';
+import { blake2b as nobleBlake2b } from '@noble/hashes/blake2.js';
 
 describe('Utils', () => {
     describe('Hex', () => {
@@ -92,5 +94,24 @@ describe('Keccak-256', () => {
     test.each([1, 40, 135, 136, 137, 271, 272, 273, 500])('matches @noble/hashes for %i-byte input', length => {
         const input = 'x'.repeat(length);
         expect(keccak256(input)).toBe(Buffer.from(keccak_256(new TextEncoder().encode(input))).toString('hex'));
+    });
+});
+
+describe('BLAKE2b', () => {
+    test('matches the RFC 7693 Appendix A digest of "abc"', () => {
+        expect(Buffer.from(blake2b(new TextEncoder().encode('abc'), 64)).toString('hex')).toBe(
+            'ba80a53f981c4d0d6a2797b69f12f6e94c212f14685ac4b74b12bb6fdbffa2d1' +
+            '7d87c5392aab792dc252d5de4533cc9518d38aa8dbf1925ab92386edd4009923',
+        );
+    });
+
+    // 127, 128 and 129 bytes straddle the 128-byte block; 255-257 straddle the second block.
+    test.each([0, 1, 32, 127, 128, 129, 255, 256, 257, 500])('matches @noble/hashes for %i-byte input', length => {
+        const input = Uint8Array.from({ length }, (_, i) => (i * 7) & 255);
+        for (const dkLen of [1, 5, 32, 64]) expect(blake2b(input, dkLen)).toEqual(nobleBlake2b(input, { dkLen }));
+    });
+
+    test.each([0, 65, 1.5])('rejects output length %d', length => {
+        expect(() => blake2b(new Uint8Array(1), length)).toThrow(RangeError);
     });
 });

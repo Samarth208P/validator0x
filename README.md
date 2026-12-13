@@ -1,6 +1,6 @@
 # validator0x
 
-Small, synchronous wallet address validation for **38 chain identifiers**, with **zero runtime dependencies**. Works offline in Node.js 22+, modern browsers, and workers supporting ES2020, BigInt, and TextEncoder. Includes native ESM, CommonJS, browser UMD, and TypeScript declarations.
+Small, synchronous wallet address validation for **39 chain identifiers**, with **zero runtime dependencies**. Works offline in Node.js 22+, modern browsers, and workers supporting ES2020, BigInt, and TextEncoder. Includes native ESM, CommonJS, browser UMD, and TypeScript declarations.
 
 Validation checks address encoding, payload structure, and checksums where the format has one. It does **not** establish ownership, account existence, balance, network connectivity, or whether an address can safely receive a particular asset.
 
@@ -118,11 +118,12 @@ All direct imports support ESM, CommonJS, and TypeScript:
 | `validator0x/cosmos` | `CosmosValidator` |
 | `validator0x/move` | `SuiValidator`, `AptosValidator` |
 | `validator0x/near` | `NearValidator` |
+| `validator0x/nano` | `NanoValidator` |
 | `validator0x/formatters` | `shortenAddress`, `normalizeAddress`, `addChecksum` |
 
 For example, `new CosmosValidator('osmosis')` or `new EvmValidator('sonic')`. Existing validator classes, including `PolygonValidator`, remain available from the root import.
 
-The full minified ESM bundle is approximately **7.2 kB gzip**, and the Solana-only entry approximately **1.2 kB gzip**. `npm run test:package` prints exact sizes and enforces budgets of 12 kB and 3 kB respectively. Runtime dependencies, RPC requests, polyfills, and chain SDKs: **none**. These sizes include shared modules. Root and family imports share validator constructors within each module format.
+The full minified ESM bundle is approximately **8.5 kB gzip**, and the Solana-only entry approximately **1.2 kB gzip**. `npm run test:package` prints exact sizes and enforces budgets of 12 kB and 3 kB respectively. Runtime dependencies, RPC requests, polyfills, and chain SDKs: **none**. These sizes include shared modules. Root and family imports share validator constructors within each module format.
 
 ## Supported address formats
 
@@ -142,6 +143,7 @@ The full minified ESM bundle is approximately **7.2 kB gzip**, and the Solana-on
 | `sui` | `0x` followed by exactly 64 hex digits |
 | `aptos` | Full 32-byte hexadecimal addresses or single-digit special addresses, each with a lowercase `0x` prefix. Default mode accepts either hex letter case. Strict mode requires the canonical AIP-40 spelling. |
 | `near` | 2-64 character account IDs with lowercase letters, numbers, and valid separators; named, implicit, Ethereum-like, deterministic, and universal forms |
+| `nano` | `nano_` (or legacy `xrb_`) followed by 60 Nano Base32 characters: zero padding bits, a 32-byte public key, and its 5-byte BLAKE2b checksum. `details.format` is `standard` or `legacy`. |
 
 For Cardano Byron addresses, the address type, network magic, and length of the encrypted path use the shortest CBOR encoding. Validation checks these fields even when the CRC32 matches.
 
@@ -222,7 +224,7 @@ See [CHANGELOG.md](./CHANGELOG.md) for migration notes. These checks improve rel
 
 ## Specification references
 
-Address rules reviewed on **2026-11-13** against [EIP-55](https://eips.ethereum.org/EIPS/eip-55), [TRON accounts](https://developers.tron.network/docs/account), [Sui address requirements](https://www.docs.sui.io/develop/testing-debugging/common-errors), [Aptos AIP-40 SDK documentation](https://aptos-labs.github.io/aptos-rust-sdk/aptos_sdk/types/struct.AccountAddress.html), [NEAR account IDs](https://docs.near.org/protocol/accounts-contracts/account-id), [Cosmos ADR-028](https://github.com/cosmos/cosmos-sdk/blob/main/docs/architecture/adr-028-public-key-addresses.md), and the [Cosmos chain registry](https://github.com/cosmos/chain-registry).
+Address rules reviewed on **2026-11-13** against [EIP-55](https://eips.ethereum.org/EIPS/eip-55), [TRON accounts](https://developers.tron.network/docs/account), [Sui address requirements](https://www.docs.sui.io/develop/testing-debugging/common-errors), [Aptos AIP-40 SDK documentation](https://aptos-labs.github.io/aptos-rust-sdk/aptos_sdk/types/struct.AccountAddress.html), [NEAR account IDs](https://docs.near.org/protocol/accounts-contracts/account-id), [Nano account encoding](https://docs.nano.org/integration-guides/the-basics/#account-public-address), [Cosmos ADR-028](https://github.com/cosmos/cosmos-sdk/blob/main/docs/architecture/adr-028-public-key-addresses.md), and the [Cosmos chain registry](https://github.com/cosmos/chain-registry).
 
 ## License
 

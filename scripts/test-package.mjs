@@ -28,6 +28,7 @@ const families = {
     './cosmos': ['CosmosValidator'],
     './move': ['SuiValidator', 'AptosValidator'],
     './near': ['NearValidator'],
+    './nano': ['NanoValidator'],
     './formatters': ['shortenAddress', 'normalizeAddress', 'addChecksum'],
 };
 const requiredExports = {

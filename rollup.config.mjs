@@ -7,7 +7,7 @@ const entries = {
     bitcoin: 'src/validators/bitcoin.ts', litecoin: 'src/validators/litecoin.ts', dogecoin: 'src/validators/dogecoin.ts',
     solana: 'src/validators/solana.ts', ripple: 'src/validators/ripple.ts', cardano: 'src/validators/cardano.ts',
     tron: 'src/validators/tron.ts', cosmos: 'src/validators/cosmos.ts', move: 'src/validators/move.ts',
-    near: 'src/validators/near.ts', formatters: 'src/formatters/index.ts',
+    near: 'src/validators/near.ts', nano: 'src/validators/nano.ts', formatters: 'src/formatters/index.ts',
 };
 const plugins = () => [typescript({ declaration: false, declarationMap: false, sourceMap: false }), terser({ maxWorkers: 1 })];
 export default [
