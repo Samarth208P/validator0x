@@ -6,7 +6,7 @@ export const EVM_CHAINS = Object.freeze([
 export type EvmChain = typeof EVM_CHAINS[number];
 export const COSMOS_CHAINS = Object.freeze(['cosmos', 'osmosis', 'celestia', 'injective', 'sei'] as const);
 export type CosmosChain = typeof COSMOS_CHAINS[number];
-export type BlockchainType = EvmChain | CosmosChain | 'solana' | 'bitcoin' | 'litecoin' | 'dogecoin' | 'cardano' | 'ripple' | 'tron' | 'sui' | 'aptos' | 'near';
+export type BlockchainType = EvmChain | CosmosChain | 'solana' | 'bitcoin' | 'litecoin' | 'dogecoin' | 'cardano' | 'ripple' | 'tron' | 'sui' | 'aptos' | 'near' | 'nano';
 
 export interface ValidationResult {
     valid: boolean;

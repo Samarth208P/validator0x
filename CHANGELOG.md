@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Nano (`nano`) validator and `validator0x/nano` entrypoint: `nano_` and legacy `xrb_` account addresses, with the padding bits and the BLAKE2b checksum checked. BLAKE2b is implemented in `src/utils/` and tested against `@noble/hashes`; the package keeps zero runtime dependencies.
+
 ## 0.4.1 - 2026-11-26
 
 - Cardano Byron validation rejects noncanonical CBOR encodings of the address type, network magic, and encrypted path length.

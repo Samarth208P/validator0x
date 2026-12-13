@@ -79,3 +79,4 @@ export { TronValidator } from './validators/tron';
 export { CosmosValidator } from './validators/cosmos';
 export { SuiValidator, AptosValidator } from './validators/move';
 export { NearValidator } from './validators/near';
+export { NanoValidator } from './validators/nano';

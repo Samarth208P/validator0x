@@ -1,7 +1,7 @@
 {
   "name": "validator0x",
   "version": "0.4.1",
-  "description": "Lightweight, zero-dependency wallet address validation for EVM, Bitcoin, Solana, TRON, Cosmos, Cardano, Sui, Aptos, NEAR and more.",
+  "description": "Lightweight, zero-dependency wallet address validation for EVM, Bitcoin, Solana, TRON, Cosmos, Cardano, Sui, Aptos, NEAR, Nano and more.",
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.cts",
@@ -55,6 +55,7 @@
     "sui",
     "aptos",
     "near",
+    "nano",
     "osmosis",
     "celestia"
   ],
@@ -215,6 +216,16 @@
         "default": "./dist/near.cjs"
       }
     },
+    "./nano": {
+      "import": {
+        "types": "./dist/nano.d.mts",
+        "default": "./dist/nano.mjs"
+      },
+      "require": {
+        "types": "./dist/nano.d.cts",
+        "default": "./dist/nano.cjs"
+      }
+    },
     "./formatters": {
       "import": {
         "types": "./dist/formatters.d.mts",
@@ -265,6 +276,9 @@
       ],
       "near": [
         "./dist/near.d.cts"
+      ],
+      "nano": [
+        "./dist/nano.d.cts"
       ],
       "formatters": [
         "./dist/formatters.d.cts"

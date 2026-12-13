@@ -11,6 +11,7 @@ import { TronValidator } from './validators/tron';
 import { CosmosValidator } from './validators/cosmos';
 import { SuiValidator, AptosValidator } from './validators/move';
 import { NearValidator } from './validators/near';
+import { NanoValidator } from './validators/nano';
 import { BlockchainType, EVM_CHAINS, COSMOS_CHAINS } from './types';
 
 const validators = new Map<BlockchainType, AddressValidator>();
@@ -26,6 +27,7 @@ validators.set('tron', new TronValidator());
 validators.set('sui', new SuiValidator());
 validators.set('aptos', new AptosValidator());
 validators.set('near', new NearValidator());
+validators.set('nano', new NanoValidator());
 
 export const SUPPORTED_CHAINS: readonly BlockchainType[] = Object.freeze([...validators.keys()]);
 export function isSupportedChain(chain: unknown): chain is BlockchainType {

@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { keccak_256 } from '@noble/hashes/sha3.js';
+import { blake2b as nobleBlake2b } from '@noble/hashes/blake2.js';
 import { base58, base58xrp, bech32, bech32m } from '@scure/base';
 import { validateAddress, detectBlockchain, addChecksum, COSMOS_CHAINS } from '../dist/index.mjs';
 
@@ -16,6 +17,7 @@ const { keccak256 } = await sourceModule('keccak256');
 const { sha256 } = await sourceModule('sha256');
 const { encodeBase58, decodeBase58 } = await sourceModule('base58');
 const { decodeBech32 } = await sourceModule('bech32');
+const { blake2b } = await sourceModule('blake2b');
 let checks = 0;
 function equal(actual, expected, message) { assert.deepEqual(actual, expected, message); checks++; }
 function bytes(length, seed = 0) { return Uint8Array.from({ length }, (_, i) => (i * 71 + seed * 37) & 255); }
@@ -176,5 +178,32 @@ for (const [fields, valid] of [
 for (const pointer of [[0], [0, 0], [0, 0, 0, 0], [128, 0, 0, 0], [...new Array(11).fill(255), 0, 0, 0]]) {
     const payload = Uint8Array.from([0x41, ...bytes(28), ...pointer]);
     equal(validateAddress(bech32.encode('addr', bech32.toWords(payload), 256), 'cardano').valid, false, 'Malformed pointer');
+}
+// BLAKE2b across block boundaries and output lengths, then Nano addresses built from @noble/hashes.
+for (let length = 0; length <= 300; length++) {
+    const input = bytes(length, 3);
+    for (const dkLen of [1, 5, 32, 64]) {
+        equal(blake2b(input, dkLen), nobleBlake2b(input, { dkLen }), `BLAKE2b length ${length} output ${dkLen}`);
+    }
+}
+const nanoAlphabet = '13456789abcdefghijkmnopqrstuwxyz';
+function nanoAddress(key, prefix = 'nano_') {
+    const checksum = nobleBlake2b(key, { dkLen: 5 }).reverse();
+    let value = 0n;
+    for (const byte of [...key, ...checksum]) value = (value << 8n) | BigInt(byte);
+    let text = '';
+    for (let i = 59; i >= 0; i--) text += nanoAlphabet[Number((value >> BigInt(5 * i)) & 31n)];
+    return prefix + text;
+}
+for (let seed = 0; seed < 64; seed++) {
+    const address = nanoAddress(bytes(32, seed), seed % 2 ? 'xrb_' : 'nano_');
+    equal(validateAddress(address, 'nano').valid, true, `Nano reference address ${seed}`);
+    equal(detectBlockchain(address), 'nano', `Nano detection ${seed}`);
+    const start = address.indexOf('_') + 2;
+    for (let i = start; i < address.length; i++) {
+        const next = nanoAlphabet[(nanoAlphabet.indexOf(address[i]) + 1 + (seed % 31)) % 32];
+        const mutated = address.slice(0, i) + next + address.slice(i + 1);
+        equal(validateAddress(mutated, 'nano').details?.errorCode, 'INVALID_CHECKSUM', `Nano mutation ${seed} at ${i}`);
+    }
 }
 console.log(`${checks} independent cryptographic, encoding, and structure comparisons passed.`);

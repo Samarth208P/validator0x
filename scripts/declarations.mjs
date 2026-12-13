@@ -7,7 +7,7 @@ const exports = {
     bitcoin: ['BitcoinValidator'], litecoin: ['LitecoinValidator'], dogecoin: ['DogecoinValidator'],
     solana: ['SolanaValidator'], ripple: ['RippleValidator'], cardano: ['CardanoValidator'],
     tron: ['TronValidator'], cosmos: ['CosmosValidator'], move: ['SuiValidator', 'AptosValidator'],
-    near: ['NearValidator'], formatters: ['shortenAddress', 'normalizeAddress', 'addChecksum'],
+    near: ['NearValidator'], nano: ['NanoValidator'], formatters: ['shortenAddress', 'normalizeAddress', 'addChecksum'],
 };
 for (const [name, names] of Object.entries(exports)) {
     for (const [declaration, module] of [['mts', 'mjs'], ['cts', 'cjs']]) {
