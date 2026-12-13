@@ -1,8 +1,8 @@
 import { validateAddress, validateBatch, detectBlockchain, formatAddress, isSupportedChain, SUPPORTED_CHAINS, ValidationError } from '../src';
 import { NanoValidator } from '../src/validators/nano';
 
-// Genesis account and the all-zero burn account, as published in the Nano documentation:
-// https://docs.nano.org/protocol-design/ledger/ and https://docs.nano.org/integration-guides/the-basics/
+// Genesis account and the all-zero burn account, as listed in the Nano documentation:
+// https://docs.nano.org/protocol-design/distribution-and-units/
 const GENESIS = 'nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3';
 const BURN = 'nano_1111111111111111111111111111111111111111111111111111hifc8npp';
 // All-ones public key, encoded independently with Python's hashlib.blake2b(digest_size=5).

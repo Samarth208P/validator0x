@@ -224,7 +224,7 @@ See [CHANGELOG.md](./CHANGELOG.md) for migration notes. These checks improve rel
 
 ## Specification references
 
-Address rules reviewed on **2026-11-13** against [EIP-55](https://eips.ethereum.org/EIPS/eip-55), [TRON accounts](https://developers.tron.network/docs/account), [Sui address requirements](https://www.docs.sui.io/develop/testing-debugging/common-errors), [Aptos AIP-40 SDK documentation](https://aptos-labs.github.io/aptos-rust-sdk/aptos_sdk/types/struct.AccountAddress.html), [NEAR account IDs](https://docs.near.org/protocol/accounts-contracts/account-id), [Nano account encoding](https://docs.nano.org/integration-guides/the-basics/#account-public-address), [Cosmos ADR-028](https://github.com/cosmos/cosmos-sdk/blob/main/docs/architecture/adr-028-public-key-addresses.md), and the [Cosmos chain registry](https://github.com/cosmos/chain-registry).
+Address rules reviewed on **2026-11-13** against [EIP-55](https://eips.ethereum.org/EIPS/eip-55), [TRON accounts](https://developers.tron.network/docs/account), [Sui address requirements](https://www.docs.sui.io/develop/testing-debugging/common-errors), [Aptos AIP-40 SDK documentation](https://aptos-labs.github.io/aptos-rust-sdk/aptos_sdk/types/struct.AccountAddress.html), [NEAR account IDs](https://docs.near.org/protocol/accounts-contracts/account-id), [Cosmos ADR-028](https://github.com/cosmos/cosmos-sdk/blob/main/docs/architecture/adr-028-public-key-addresses.md), and the [Cosmos chain registry](https://github.com/cosmos/chain-registry). Nano rules reviewed on **2026-12-13** against [Nano account public addresses](https://docs.nano.org/integration-guides/the-basics/#account-public-address).
 
 ## License
 
